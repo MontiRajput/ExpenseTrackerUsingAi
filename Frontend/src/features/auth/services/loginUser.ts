@@ -1,0 +1,38 @@
+import type { AuthResponse } from "../types/auth";
+
+type LoginPayload = {
+  email: string;
+  password: string;
+};
+
+type ApiErrorResponse = {
+  message?: string | string[];
+};
+
+function hasErrorMessage(value: unknown): value is ApiErrorResponse {
+  return typeof value === "object" && value !== null && "message" in value;
+}
+
+export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
+  const response = await fetch("http://localhost:3000/api/auth/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const rawResult = (await response.json().catch(() => null)) as unknown;
+
+  if (!response.ok) {
+    const message = hasErrorMessage(rawResult)
+      ? Array.isArray(rawResult.message)
+        ? rawResult.message.join(", ")
+        : rawResult.message || "Unable to login right now."
+      : "Unable to login right now.";
+
+    throw new Error(message);
+  }
+
+  return rawResult as AuthResponse;
+}

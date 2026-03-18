@@ -1,0 +1,29 @@
+.popup-message {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  min-width: 280px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 16px 18px;
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  border-radius: 16px;
+  background: rgba(127, 29, 29, 0.96);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+}
+
+.popup-message p {
+  margin: 0;
+  color: #fee2e2;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .popup-message {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    min-width: 0;
+    max-width: none;
+  }
+}

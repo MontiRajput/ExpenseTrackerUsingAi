@@ -1,0 +1,70 @@
+.login-page__eyebrow {
+  margin: 0 0 16px;
+  color: var(--color-highlight);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-page__copy {
+  margin: 22px 0 0;
+  color: var(--color-muted);
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.login-page__benefits {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.login-page__benefits li {
+  padding: 16px 18px;
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: var(--radius-sm);
+  background: rgba(15, 118, 110, 0.06);
+  color: var(--color-ink);
+}
+
+.login-form {
+  margin-top: 24px;
+}
+
+.login-form__field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.login-form__field span {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.login-form__field input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-ink);
+  outline: none;
+}
+
+.login-form__field input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
+}
+
+.login-form__actions {
+  margin-top: 8px;
+}
+
+.login-form__actions .button {
+  width: 100%;
+}

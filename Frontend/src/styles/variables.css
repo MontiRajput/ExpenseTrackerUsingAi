@@ -1,0 +1,17 @@
+:root {
+  --color-ink: #1d2433;
+  --color-muted: #5f6c84;
+  --color-surface: #0f1720;
+  --color-card: rgba(255, 255, 255, 0.927);
+  --color-border: rgba(29, 36, 51, 0.12);
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-accent-soft: rgba(15, 118, 110, 0.14);
+  --color-highlight: #dd6b20;
+  --shadow-soft: 0 18px 45px rgba(29, 36, 51, 0.08);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+}

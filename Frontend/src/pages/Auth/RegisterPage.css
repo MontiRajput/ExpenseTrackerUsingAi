@@ -1,0 +1,54 @@
+.register-page__eyebrow {
+  margin: 0 0 16px;
+  color: var(--color-highlight);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.register-page__copy {
+  margin: 22px 0 0;
+  color: var(--color-muted);
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.register-form {
+  margin-top: 24px;
+}
+
+.register-form__field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.register-form__field span {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.register-form__field input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-ink);
+  outline: none;
+}
+
+.register-form__field input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
+}
+
+.register-form__actions {
+  margin-top: 8px;
+}
+
+.register-form__actions .button {
+  width: 100%;
+}
