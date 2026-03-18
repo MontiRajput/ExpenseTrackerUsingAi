@@ -9,17 +9,22 @@ function hasErrorMessage(value: unknown): value is ApiErrorResponse {
   return typeof value === "object" && value !== null && "message" in value;
 }
 
-export async function createExpense(payload: CreateExpensePayload): Promise<void> {
+export async function createExpense(
+  payload: CreateExpensePayload,
+): Promise<void> {
   const accessToken = localStorage.getItem("accessToken");
 
-  const response = await fetch("http://localhost:3000/api/expenses", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${accessToken ?? ""}`,
+  const response = await fetch(
+    "https://expensetrackerusingai-wyr0.onrender.com/api/expenses",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken ?? ""}`,
+      },
+      body: JSON.stringify(payload),
     },
-    body: JSON.stringify(payload),
-  });
+  );
 
   const rawResult = (await response.json().catch(() => null)) as unknown;
 

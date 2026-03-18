@@ -11,12 +11,15 @@ function hasErrorMessage(value: unknown): value is ApiErrorResponse {
 export async function deleteExpense(expenseId: string): Promise<void> {
   const accessToken = localStorage.getItem("accessToken");
 
-  const response = await fetch(`http://localhost:3000/api/expenses/${expenseId}`, {
-    method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${accessToken ?? ""}`,
+  const response = await fetch(
+    `https://expensetrackerusingai-wyr0.onrender.com/api/expenses/${expenseId}`,
+    {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${accessToken ?? ""}`,
+      },
     },
-  });
+  );
 
   const rawResult = (await response.json().catch(() => null)) as unknown;
 

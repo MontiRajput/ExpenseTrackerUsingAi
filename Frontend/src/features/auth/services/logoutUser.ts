@@ -5,10 +5,13 @@ export async function logoutUser(): Promise<void> {
     return;
   }
 
-  await fetch("http://localhost:3000/api/auth/logout", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${refreshToken}`,
+  await fetch(
+    "https://expensetrackerusingai-wyr0.onrender.com/api/auth/logout",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${refreshToken}`,
+      },
     },
-  });
+  );
 }

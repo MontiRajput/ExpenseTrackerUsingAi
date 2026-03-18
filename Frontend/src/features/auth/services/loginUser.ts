@@ -14,13 +14,16 @@ function hasErrorMessage(value: unknown): value is ApiErrorResponse {
 }
 
 export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
-  const response = await fetch("http://localhost:3000/api/auth/login", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
+  const response = await fetch(
+    "https://expensetrackerusingai-wyr0.onrender.com/api/auth/login",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
     },
-    body: JSON.stringify(payload),
-  });
+  );
 
   const rawResult = (await response.json().catch(() => null)) as unknown;
 

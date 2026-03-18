@@ -12,11 +12,14 @@ function hasErrorMessage(value: unknown): value is ApiErrorResponse {
 export async function getExpenses(): Promise<ExpenseItem[]> {
   const accessToken = localStorage.getItem("accessToken");
 
-  const response = await fetch("http://localhost:3000/api/expenses", {
-    headers: {
-      Authorization: `Bearer ${accessToken ?? ""}`,
+  const response = await fetch(
+    "https://expensetrackerusingai-wyr0.onrender.com/api/expenses",
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken ?? ""}`,
+      },
     },
-  });
+  );
 
   const rawResult = (await response.json().catch(() => null)) as unknown;
 
